@@ -1,0 +1,453 @@
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #2c3e50;
+    overflow: hidden;
+}
+
+.game-container {
+    width: 90vw;
+    max-width: 900px;
+    height: 90vh;
+    max-height: 600px;
+    background-color: #34495e;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.menu-selection, .game-screen {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.game-screen {
+    display: none;
+    opacity: 0;
+}
+
+.game-screen.active {
+    display: flex;
+    opacity: 1;
+}
+
+.menu-selection h1 {
+    color: #ecf0f1;
+    font-size: 2.5em;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.menu-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    width: 80%;
+    max-width: 600px;
+}
+
+.menu-btn {
+    padding: 20px;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #34495e;
+    background-color: #ecf0f1;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.menu-btn:hover {
+    transform: translateY(-5px);
+    background-color: #bdc3c7;
+}
+
+.scoreboard {
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    color: #ecf0f1;
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.field {
+    width: 100%;
+    height: 70%;
+    background: linear-gradient(to bottom, #4CAF50, #66BB6A);
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+/* CROWD - A Multidão de Pontos */
+.crowd {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 30%;
+    /* Recriando o fundo da multidão com círculos, como na primeira versão */
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20" preserveAspectRatio="none"><rect x="0" y="0" width="100" height="20" fill="%23c0392b"/><circle cx="5" cy="10" r="4" fill="%23e74c3c"/><circle cx="15" cy="10" r="4" fill="%23f39c12"/><circle cx="25" cy="10" r="4" fill="%2327ae60"/><circle cx="35" cy="10" r="4" fill="%233498db"/><circle cx="45" cy="10" r="4" fill="%238e44ad"/><circle cx="55" cy="10" r="4" fill="%23c0392b"/><circle cx="65" cy="10" r="4" fill="%23e74c3c"/><circle cx="75" cy="10" r="4" fill="%23f39c12"/><circle cx="85" cy="10" r="4" fill="%2327ae60"/><circle cx="95" cy="10" r="4" fill="%233498db"/></svg>');
+    background-size: 50px 20px; /* Tamanho original do padrão da torcida */
+    opacity: 0.8;
+    z-index: 1;
+    /* Animação para movimentar a torcida e simular o "respirar" dos pontos */
+    animation: crowdMovement 10s linear infinite alternate, pulseCrowd 2s ease-in-out infinite alternate;
+}
+
+/* Animação de movimento lateral da torcida */
+@keyframes crowdMovement {
+    from { background-position-x: 0; }
+    to { background-position-x: 100%; }
+}
+
+/* Nova animação para os pontos aumentarem e diminuirem */
+@keyframes pulseCrowd {
+    0% { background-size: 50px 20px; }
+    100% { background-size: 60px 24px; }
+}
+
+.crowd.celebrate {
+    /* Combina a animação de pulso e a de agitação para a celebração */
+    animation: shakeCrowd 0.3s ease-in-out infinite alternate, crowdMovement 10s linear infinite alternate, pulseCrowd 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes shakeCrowd {
+    0% { transform: translateY(0); }
+    25% { transform: translateY(-3px); }
+    50% { transform: translateY(3px); }
+    75% { transform: translateY(-3px); }
+    100% { transform: translateY(0); }
+}
+
+.goal-area {
+    position: absolute;
+    bottom: 5px;
+    width: 60%;
+    height: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    z-index: 2;
+}
+
+.goal-post, .crossbar {
+    background-color: #ecf0f1;
+    position: absolute;
+}
+
+.goal-post {
+    width: 15px;
+    height: 80%;
+    bottom: 0;
+}
+
+.goal-post.left {
+    left: 0;
+}
+
+.goal-post.right {
+    right: 0;
+}
+
+.crossbar {
+    width: 100%;
+    height: 15px;
+    top: 0;
+    left: 0;
+}
+
+.net {
+    position: absolute;
+    width: calc(100% - 30px);
+    height: calc(80% - 15px);
+    background-image: linear-gradient(to right, transparent 9px, rgba(255,255,255,0.4) 9px, rgba(255,255,255,0.4) 11px, transparent 11px),
+                      linear-gradient(to bottom, transparent 9px, rgba(255,255,255,0.4) 9px, rgba(255,255,255,0.4) 11px, transparent 11px);
+    background-size: 20px 20px;
+    background-repeat: repeat;
+    top: 15px;
+    left: 15px;
+    z-index: 0;
+}
+
+.goalkeeper {
+    position: absolute;
+    bottom: 0;
+    width: 70px;
+    height: 100px;
+    left: calc(50% - 35px);
+    transition: transform 0.3s ease-out;
+    z-index: 3;
+}
+
+.gk-body {
+    position: absolute;
+    width: 40px;
+    height: 60px;
+    background-color: #f1c40f;
+    border-radius: 5px;
+    left: 15px;
+    bottom: 25px;
+    z-index: 1;
+}
+
+.gk-head {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background-color: #e0b080;
+    border-radius: 50%;
+    left: 20px;
+    top: 5px;
+    z-index: 2;
+}
+
+.gk-arm {
+    position: absolute;
+    width: 10px;
+    height: 40px;
+    background-color: #f1c40f;
+    border-radius: 5px;
+    z-index: 0;
+    transform-origin: top center;
+    transition: transform 0.2s ease-out;
+}
+
+.gk-arm.left {
+    left: 8px;
+    bottom: 50px;
+    transform: rotate(15deg);
+}
+
+.gk-arm.right {
+    right: 8px;
+    bottom: 50px;
+    transform: rotate(-15deg);
+}
+
+.gk-leg {
+    position: absolute;
+    width: 12px;
+    height: 30px;
+    background-color: #34495e;
+    border-radius: 5px;
+    bottom: 0;
+    z-index: 0;
+    transform-origin: top center;
+    transition: transform 0.2s ease-out;
+}
+
+.gk-leg.left {
+    left: 20px;
+    transform: rotate(-5deg);
+}
+
+.gk-leg.right {
+    right: 20px;
+    transform: rotate(5deg);
+}
+
+.goalkeeper.save-left {
+    transform: translateX(-80px);
+}
+.goalkeeper.save-right {
+    transform: translateX(80px);
+}
+.goalkeeper.save-center {
+    transform: translateY(-10px);
+}
+.goalkeeper.save-left .gk-arm.left { transform: rotate(-60deg) translateY(-10px); }
+.goalkeeper.save-left .gk-arm.right { transform: rotate(30deg) translateY(-5px); }
+.goalkeeper.save-left .gk-leg.left { transform: rotate(-30deg); }
+
+.goalkeeper.save-right {
+    transform: translateX(80px) translateY(20px) rotate(20deg);
+}
+.goalkeeper.save-right .gk-arm.right { transform: rotate(100deg) translateY(-20px); }
+.goalkeeper.save-right .gk-arm.left { transform: rotate(-50deg) translateY(-10px); }
+.goalkeeper.save-right .gk-leg.right { transform: rotate(90deg); }
+.goalkeeper.save-right .gk-leg.left { transform: rotate(10deg); }
+
+.goalkeeper.save-center .gk-arm.left { transform: rotate(-45deg) translateY(-15px); }
+.goalkeeper.save-center .gk-arm.right { transform: rotate(45deg) translateY(-15px); }
+.goalkeeper.save-center .gk-leg.left { transform: rotate(-10deg) translateY(-5px); }
+.goalkeeper.save-center .gk-leg.right { transform: rotate(10deg) translateY(-5px); }
+
+.player-area {
+    position: absolute;
+    bottom: 10%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    height: 30%;
+}
+
+/* ... [Mantenha todo o código CSS anterior até a seção da bola] ... */
+
+/* BALL */
+.ball {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle at 30% 30%, #ecf0f1 0%, #bdc3c7 70%, #333 100%);
+    border-radius: 50%;
+    border: 2px solid #333;
+    bottom: 15px; /* Posição inicial no chão */
+    left: calc(50% - 10px);
+    z-index: 5;
+    /* Curva de animação mais realista para o chute */
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.6s ease-out; 
+}
+
+/* Animações da Bola: AJUSTADO PARA O GOL E ERROS */
+
+/* Gol - Bola entra na rede, diminui e fica visível */
+.ball.shoot-goal-left {
+    /* Vai para o canto superior esquerdo da rede */
+    transform: translate(-60px, -20px) scale(0.2); /* Mais para dentro e menor */
+    opacity: 1; /* Permanece visível */
+    transition: transform 0.5s cubic-bezier(0.3, 0.7, 0.4, 0.9), opacity 0.5s ease-out; /* Transição mais rápida */
+}
+.ball.shoot-goal-center {
+    /* Vai para o centro da rede */
+    transform: translate(0, -20px) scale(0.4);
+    opacity: 1;
+    transition: transform 0.5s cubic-bezier(0.3, 0.7, 0.4, 0.9), opacity 0.5s ease-out;
+}
+.ball.shoot-goal-right {
+    /* Vai para o canto superior direito da rede */
+    transform: translate(60px, -20px) scale(0.2);
+    opacity: 1;
+    transition: transform 0.5s cubic-bezier(0.3, 0.7, 0.4, 0.9), opacity 0.5s ease-out;
+}
+
+/* Erros - Bola pode ir para fora, na trave ou na mão do goleiro */
+.ball.shoot-miss-left {
+    transform: translate(-150px, -500px); /* Para fora, um pouco mais baixo */
+    opacity: 0;
+}
+.ball.shoot-miss-right {
+    transform: translate(150px, -500px); /* Para fora, um pouco mais baixo */
+    opacity: 0;
+}
+.ball.shoot-miss-over {
+    transform: translate(0, -500px); /* Por cima do gol */
+    opacity: 0;
+}
+.ball.shoot-miss-post-left {
+    transform: translate(-70px, -100px) scale(0.7); /* Bate na trave esquerda */
+    opacity: 1; /* Visível ao bater na trave */
+    transition: transform 0.3s ease-out, opacity 0.3s ease-out; /* Bate e some rápido */
+}
+.ball.shoot-miss-post-right {
+    transform: translate(70px, -100px) scale(0.7); /* Bate na trave direita */
+    opacity: 1; /* Visível ao bater na trave */
+    transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+}
+.ball.shoot-save {
+    transform: translate(0, -80px) scale(0.8); /* Fica mais ou menos na altura do goleiro */
+    opacity: 1; /* Visível, como se estivesse nas mãos do goleiro */
+}
+
+/* ... [Mantenha o restante do código CSS] ... */
+
+.question-area {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.question {
+    color: #ecf0f1;
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.options {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.option-btn {
+    padding: 12px 25px;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #34495e;
+    background-color: #ecf0f1;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    min-width: 100px;
+}
+
+.option-btn:hover {
+    background-color: #bdc3c7;
+    transform: translateY(-2px);
+}
+
+.option-btn:active {
+    transform: translateY(0);
+}
+
+.feedback-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3em;
+    font-weight: bold;
+    color: #f1c40f;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+    pointer-events: none;
+}
+
+.feedback-message.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.2);
+}
+
+.reset-button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 1.1em;
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.reset-button:hover {
+    background-color: #c0392b;
+}

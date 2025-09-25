@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pênalti da Tabuada</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        
+        <div class="menu-selection" id="menu-selection">
+            <h1>Escolha a Tabuada</h1>
+            <div class="menu-options">
+                <button class="menu-btn" data-tabuada="2">Tabuada do 2</button>
+                <button class="menu-btn" data-tabuada="3">Tabuada do 3</button>
+                <button class="menu-btn" data-tabuada="4">Tabuada do 4</button>
+                <button class="menu-btn" data-tabuada="5">Tabuada do 5</button>
+                <button class="menu-btn" data-tabuada="6">Tabuada do 6</button>
+                <button class="menu-btn" data-tabuada="7">Tabuada do 7</button>
+                <button class="menu-btn" data-tabuada="8">Tabuada do 8</button>
+                <button class="menu-btn" data-tabuada="9">Tabuada do 9</button>
+                <button class="menu-btn" data-tabuada="10">Tabuada do 10</button>
+                <button class="menu-btn" data-tabuada="aleatorio">Modo Aleatório</button>
+            </div>
+        </div>
+
+        <div class="game-screen" id="game-screen">
+            <div class="scoreboard">
+                <span id="goals">Gols: 0</span>
+                <span id="misses">Erros: 0</span>
+            </div>
+    
+            <div class="field">
+                <div class="crowd"></div> 
+                <div class="goal-area">
+                    <div class="goal-post left"></div>
+                    <div class="goal-post right"></div>
+                    <div class="crossbar"></div>
+                    <div class="net"></div>
+                    
+                    <div class="goalkeeper" id="goalkeeper">
+                        <div class="gk-body"></div>
+                        <div class="gk-head"></div>
+                        <div class="gk-arm left"></div>
+                        <div class="gk-arm right"></div>
+                        <div class="gk-leg left"></div>
+                        <div class="gk-leg right"></div>
+                    </div>
+                </div>
+                <div class="player-area">
+                    <div class="ball" id="ball"></div>
+                </div>
+            </div>
+    
+            <div class="feedback-message" id="feedback-message"></div>
+    
+            <div class="question-area">
+                <div class="question" id="question"></div>
+                <div class="options">
+                    <button class="option-btn" id="option1"></button>
+                    <button class="option-btn" id="option2"></button>
+                    <button class="option-btn" id="option3"></button>
+                </div>
+            </div>
+            <button id="reset-button" class="reset-button">Reiniciar Jogo</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
